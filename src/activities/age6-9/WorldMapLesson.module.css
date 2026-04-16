@@ -1,0 +1,86 @@
+.container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Центрирует заголовок и карту по горизонтали */
+  justify-content: flex-start;
+  padding: 40px 20px;
+  background-color: #fdf5e6;
+  background-image: url("https://www.transparenttextures.com/patterns/parchment.png");
+  overflow-x: hidden;
+  font-family: 'Comfortaa', cursive;
+  box-sizing: border-box;
+}
+
+/* Декоративные лапки по краям экрана */
+.decor {
+  position: fixed;
+  font-size: 45px;
+  opacity: 0.1;
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pawsTopLeft { top: 40px; left: 40px; transform: rotate(-30deg); }
+.pawsBottomRight { bottom: 40px; right: 40px; transform: rotate(150deg); }
+
+.title {
+  color: #5d4037;
+  font-weight: 800 !important;
+  text-shadow: 2px 2px 0px rgba(255,255,255,0.5);
+  z-index: 1;
+}
+
+.subtitle {
+  color: #8d6e63;
+  font-style: italic;
+  margin-bottom: 20px !important;
+  z-index: 1;
+}
+
+/* Обертка для карты, чтобы она была по центру и с тенью */
+.mapWrapper {
+  width: 100%;
+  max-width: 1100px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 40px;
+  padding: 10px;
+  filter: drop-shadow(0px 15px 25px rgba(93, 64, 55, 0.15));
+  z-index: 1;
+}
+
+/* Карточка животного */
+.animalCard {
+  border: 3px solid #e0c3a0 !important;
+  border-radius: 20px !important;
+  background: #ffffff !important;
+  box-shadow: 0px 10px 30px rgba(0,0,0,0.15) !important;
+  position: relative;
+}
+
+/* Иконка булавки сверху карточки */
+.animalCard::after {
+  content: '📌';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+}
+
+.footerHint {
+  margin-top: 30px !important;
+  color: #a1887f;
+  background: rgba(255,255,255,0.3);
+  padding: 8px 20px;
+  border-radius: 20px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
